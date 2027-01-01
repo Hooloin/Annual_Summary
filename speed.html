@@ -124,7 +124,7 @@ body.measuring table button:disabled{opacity:1}
 </section>
 <section id="gallery" hidden>
 <div class="line"><h2>原图与回放</h2><select id="source" aria-label="预览线路"><option value="0">飞书附件</option><option value="1">南京 COS</option><option value="2">新加坡</option></select></div>
-<div class="note">点照片看高清原图，可双指缩放。预览不计入成绩。</div>
+<div class="note" id="galleryHint">可直接点开高清原图，缩略图稍后显示。</div>
 <div class="grid" id="grid"></div><div id="films"></div>
 </section>
 <details id="details" hidden><summary id="summary">飞书附件更新记录</summary><div id="proof"></div><div id="history"></div><div id="checkmsg"></div></details>
@@ -136,7 +136,25 @@ body.measuring table button:disabled{opacity:1}
 <div id="frame"><div id="asset"></div><div id="wait" role="status"></div></div>
 <div id="bottom"><button id="prev" aria-label="上一个">‹</button><button id="less" aria-label="缩小">−</button><button id="normal">100%</button><button id="more" aria-label="放大">＋</button><button id="next" aria-label="下一个">›</button></div>
 </div>
-<script type="application/octet-stream" id="routeData">4EYGGx5fc4iv5xZ2j3GayyBgIDHuqQvLvniXsn1PbiCh9iumnub6KUdtNUW8vxcOguIrcyIhLLTsJtrR_iBYmze61HrLShYmFJA9qmWMCpgi256m8spzXHn8Miaj60X9mrRvXNyjgNXjUNQtnNWwov6jTlC11Iaq0EsrEJNMk30</script>
+<script type="application/octet-stream" id="routeData">NuBu7Wx5MCIzPnq90CHxCDGnptcqp7C7IoP4DiVT4eMzSaBBkB18fnrfKA0FJls4lGOpqXXexKp_aTOZQFXMjkjK584sSqx1hBiF3QumiL3mtBLbUjdbURxxZuqfQJ2dxMPG1VXcU33em73pSMkxVSwQWnBdg0n5eAZiQpTwVLvrHoO6jp14K_v5j-5Oxy52Q6bVZlxKRANqAOukISHCS0lddlP6i1UOy45f6_vgD7unRP2dNRU3Xg26yQaGRTzI89nmGDsrbvjV79D6-Y64wReL1zMAtyeVbZwgu8ptUg06C-N9ner-umkpFUgNSrYyEn1OynY9Mrkomz9DcKZja2FcrEb4wde4UsbqyoUWDAWSzL3K0AwnwJBl1d6kIID91vmihwGMmL9Aw1NuxXv9zg6pSHme2G_bxgKba5wo7zTXAop5PlFNZoWpHWwjJPQx2sibXlQnL4PMfLBNQoOVqNSvbFvIMYiB1PKlqjYbqn906zhf6C5rEEzVSAzbb7_CcVbZOvgjO8nDb17W8qjowTIUQZ_xxKR7TY5O5LKkU6PSeKYpB2Wpl3tuCCHBcJ0qqifvlGGwdLYPE5zxWO_psIWZiBv2W5qgvspke1zjaORD23ikPaz2APzX2Ib4KCAgHs56ng4oCqlOHw_CujrPFCsf2ps3q7eUlhdy2_bUOQm1W_J2DPvch24Q94fz6UvLYf7LKPM6c7BnWQpjL9paP-ER_Aiz44UztAtTl09LF_nGZkcbd-yplHttdeY4QjRYjhQdXd_rrpqZhCiK8DFBjJRMghmw00VjqAlc0CYUfF9xtn8bl4x59_yw55wY5zXstwUtXhVan2rRYpjuM2tYmjbIrTm6m05g-jxYMoncDPd7pF3iqJx4gu47xMcP9nzRcSzJ_CvD1et5TBol6oMNGC6eGHltqpGUcVxIUYkn_EDCU-YpGWSyX28D9OSuX-wIxwl_6nCxg5Rd_jHUVMRapzsiX0q_aAGfP-bwCorjJwz3HKava4jfNemgBlFKR1kW1QoRCPnOs8UWkPE1ULqQJVPsDtqARUXBxb6eMNX4LdNEKwtv0FHI-TAeMOXdD-rAJJIxedNmZyn_lIvN0je8LjDcGmtBgkqipJIjnOCQ8u7lKckVkM9cOle2GJ8HAvab0P8P7aXq3Oj4Hz-C54SCuwm6ItNMsfEHqE9cPnC64Vfym5sUZ90tAG-2HwIrBS4MigrJjLdcbiriP60Jr3tNS-rn7yUXRLeAhUK4arGY73p5Pbt3JtVSqZQI6G8e7DkEm8QhCn-R3SvrVvDxSogNby8y5-IsybouG4HWvU_YteHpTbH--k94mCG0e1v0cAPbXz8tGBeDZMtJDXZR6KsC_dSf02-Fru7gb5TPLsvmWDIym1RAb5NhVlDxFxFV5jpFsXci1TgPOlrjSHPkQUXU3I_dR2KFPXlM2r3Iq126RtKszvmL3n3nEAXhEmp238WmmvxgmztchuY</script>
+<script id="wire">
+const pagesOrigin='https://hooloin.github.io',tokenName=/^fs-check-[0-9a-f]{20}\.html$/;
+async function readPacket(name,pics=false,signal){
+ if(!tokenName.test(name))throw Error();
+ const tag=pics?'extra':'bundle',range=pics?'14123-41297':'41347-45442';
+ for(let i=0;i<2;i++){
+  const r=await fetch('./'+name,{headers:i?{}:{Range:'bytes='+range},signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'});
+  if(!r.ok){if(i===0&&r.status===416)continue;throw Error()}
+  const m=(await r.text()).match(new RegExp('id="'+tag+'">([A-Za-z0-9_-]+)<'));
+  if(m)return {type:'speed.packet',[tag]:m[1]};
+ }
+ throw Error()
+}
+if(window.parent!==window&&/^#(?:read|pics)=/.test(location.hash)){
+ const send=d=>parent.postMessage(d,pagesOrigin);
+ readPacket(location.hash.slice(6),location.hash.startsWith('#pics=')).then(send,()=>send({type:'speed.error'}))
+}
+</script>
 <script>'use strict';
 const $=id=>document.getElementById(id), labels=['高清图 A','高清图 B','高清图 C','Live 封面','Live 动态','普通视频'],sizes=[1.62,3.14,6.07,4.68,2.98,12.88],lines=['飞书','南京 COS','新加坡'],dur=['','','','','3.01 秒','7.67 秒'];
 const choices={full:[0,1,2,3,4,5],lite:[0,4,5],photos:[0,1,2,3],film:[4,5]},retained='compare.mobile3.'+location.pathname, now=()=>Math.floor(Date.now()/1000);
@@ -164,60 +182,80 @@ function aging(){
  else if(current.next&&now()>current.next+180)alertMsg('新链接尚未更新，暂用上一版飞书链接。');
  else alertMsg('');
 }
-const pagesOrigin='https://hooloin.github.io';
+
 const inWeChat=/MicroMessenger/i.test(navigator.userAgent);
 const stablePlayer=video(),testPhoto=new Image();
 let cold=true,sourcePage,interruption=[],hadGesture=false,newTap=inWeChat;
 const fresh=u=>u+(u.includes('?')?'&':'?')+'yb_probe='+Array.from(crypto.getRandomValues(new Uint32Array(3)),n=>n.toString(36)).join('-');
-const tokenName=/^fs-check-[0-9a-f]{20}\.html$/;
+
 const pushScreen=e=>{const r=e.getBoundingClientRect();if(r.bottom>innerHeight-8||r.top<2)e.scrollIntoView({block:'center'})};
-async function readPacket(name){
- if(!tokenName.test(name))throw Error('unrecognized source');
- const ctrl=typeof AbortController==='function'?new AbortController():null;
- const t=setTimeout(()=>{if(ctrl)ctrl.abort()},17000);
- try{
-  const r=await fetch('./'+name,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:ctrl?ctrl.signal:undefined});
-  if(!r.ok)throw Error();
-  const html=await r.text();
-  return {type:'speed.packet',bundle:html.match(/id="bundle">([A-Za-z0-9_-]+)</)[1],extra:html.match(/id="extra">([A-Za-z0-9_-]+)</)[1]};
- }finally{clearTimeout(t)}
-}
-async function pull(){
- const url=new URL(sourcePage);
- if(url.origin===location.origin)return readPacket(url.pathname.split('/').pop());
+let origins,requestThumbs=null,hasPics=false;
+function pull(pics=false){
+ const url=new URL(sourcePage),name=url.pathname.split('/').pop();
  return new Promise((resolve,reject)=>{
   const helper=document.createElement('iframe');
-  helper.hidden=true;helper.referrerPolicy='no-referrer';helper.title='读取样本';
-  const timer=setTimeout(()=>finish(),21000);
+  const ctrl=typeof AbortController==='function'?new AbortController():null;
+  let done=false;
+  const timer=setTimeout(()=>finish(),pics?23000:14500);
   function finish(data){
+   if(done)return;done=true;
    clearTimeout(timer);removeEventListener('message',receive);helper.remove();
-   if(data&&data.type==='speed.packet'&&typeof data.bundle==='string'&&typeof data.extra==='string')resolve(data);else reject(Error('packet'));
+   if(ctrl)ctrl.abort();if(pics)requestThumbs=null;
+   if(data&&data.type==='speed.packet'&&typeof data[pics?'extra':'bundle']==='string')resolve(data);else reject(Error('packet'))
+  }
+  if(pics)requestThumbs=()=>finish();
+  if(url.origin===location.origin){
+   readPacket(name,pics,ctrl?ctrl.signal:undefined).then(finish,()=>finish());return
   }
   function receive(e){if(e.origin===url.origin&&e.source===helper.contentWindow)finish(e.data)}
-  addEventListener('message',receive);
-  helper.onerror=()=>finish();
-  helper.src=new URL('speed.html#read='+url.pathname.split('/').pop(),url).href;
+  helper.hidden=true;helper.referrerPolicy='no-referrer';helper.title='同步测速样本';
+  addEventListener('message',receive);helper.onerror=()=>finish();
+  helper.src=new URL('speed-sync.html#'+(pics?'pics':'read')+'='+name,url).href;
   document.body.appendChild(helper)
  })
 }
+const blankTile='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="128" height="80"><rect width="128" height="80" fill="#dfebe0"/><circle cx="81" cy="30" r="12" fill="#fff8dc"/><path fill="#8cb9a8" d="M0 62 38 31 80 68 108 39 128 59V80H0Z"/></svg>');
+async function thumbs(){
+ if(!extra||hasPics||requestThumbs||active||!$('viewer').hidden)return;
+ let packet;
+ try{packet=sessionStorage.getItem(retained+'.mini')}catch(e){}
+ try{
+  if(!packet)packet=(await pull(true)).extra;
+  const t=await openBlock(packet);
+  if(!t.pics||t.pics.length!==5||!t.pics.every(a=>a.startsWith('data:image/webp;'+'base64,')))throw Error();
+  extra.pics=t.pics;hasPics=true;
+  for(let i=0;i<6;i++)$('preview'+i).querySelector('img').src=t.pics[i<4?i:i-1];
+  say('galleryHint','点照片看高清原图，可双指缩放。预览不计入成绩。');
+  try{sessionStorage.setItem(retained+'.mini',packet)}catch(e){}
+ }catch(e){
+  if(!active)say('galleryHint','缩略图暂未加载，可直接点开原图或点「检查更新」重试。');
+  try{sessionStorage.removeItem(retained+'.mini')}catch(e){}
+ }
+}
 async function usePacket(p,fromCache=false){
- const d=await openBlock(p.bundle),data=await openBlock(p.extra);
- if(!d||!Array.isArray(d.links)||d.links.length!==6||data.mirrors.length!==6||data.pics.length!==5)throw Error();
+ const d=await openBlock(p.bundle);
+ if(!d||!Array.isArray(d.links)||d.links.length!==6||origins.length!==6)throw Error();
  if(fromCache&&now()-d.at>=86000)throw Error('expired');
  if(current&&current.count>d.count)return;
- extra=data;
  if(!current){
+  extra={mirrors:origins,pics:Array(5).fill(blankTile)};
   announce(d);gallery();
   for(const id of ['paper','gallery','details'])display(id,true);
   restore()
  }else if(d.count>current.count)announce(d);
+ if(!active)thumbs()
 }
 async function check(){
  if(checking||!sourcePage||active)return;
  checking=true;$('check').disabled=true;say('check','检查中…');
  if(!current)say('msg','正在读取样本清单…');
  try{
-  const p=await pull();
+  let p;
+  try{p=await pull()}catch(first){
+   if(current)throw first;
+   say('msg','正在重试连接，已完成的项目会保留。');
+   p=await pull()
+  }
   await usePacket(p);
   try{sessionStorage.setItem(retained+'.packet',JSON.stringify(p))}catch(e){}
   checked=now();say('checkmsg',fmt(checked)+' 已同步');aging();say('check','已更新');
@@ -309,6 +347,7 @@ function dismiss(fromBack=false){
  if($('viewer').hidden)return;
  seq++;release(preview);preview=null;clear($('asset'));display('viewer',false);document.body.classList.remove('viewing');$('main').removeAttribute('inert');
  if(restoreFocus)try{restoreFocus.focus({preventScroll:true})}catch(e){}
+ if(!hasPics)thumbs();
  if(owner&&!fromBack&&history.state&&history.state.compareViewer)history.back();owner=false;
 }
 function step(n){which=(which+n+6)%6;renderFile()}
@@ -555,7 +594,7 @@ async function run(kind){
  }
  if(!queue.length)return;
  if(kind!=='resume')tries={};
- active=true;halt=false;const snapshot=current,total=queue.length;
+ active=true;if(requestThumbs)requestThumbs();halt=false;const snapshot=current,total=queue.length;
  display('text',false);say('copied','');resizeUI();save('running');
  if($('hero').getBoundingClientRect().top<0)$('hero').scrollIntoView();
  try{
@@ -576,6 +615,7 @@ async function run(kind){
  }finally{
   active=false;display('stage',false);clear($('player'));resizeUI();paint();save(halt?'stopped':'done');
   if(halt)say('msg','已停止，已记录 '+count()+' 项。可继续或重新选择。');
+  if(!hasPics)thumbs();
   if(!$('text').hidden)$('text').value=report()
  }
 }
@@ -618,17 +658,15 @@ document.addEventListener('visibilitychange',()=>{
 });
 window.addEventListener('pagehide',()=>{if(active)save(halt?'stopped':'running')});
 (async()=>{
- if(window.parent!==window&&location.hash.startsWith('#read=')){
-  try{window.parent.postMessage(await readPacket(location.hash.slice(6)),pagesOrigin)}
-  catch(e){window.parent.postMessage({type:'speed.error'},pagesOrigin)}
-  return
- }
+ if(window.parent!==window&&/^#(?:read|pics)=/.test(location.hash))return;
  try{
   if(!crypto.subtle)throw Error();
   const id=location.hash.match(/^#([A-Za-z0-9_-]{43})(?:[?&].*)?$/);
   if(!id)throw Error();
   key=await crypto.subtle.importKey('raw',b64(id[1]),'AES-GCM',false,['decrypt']);
-  sourcePage=(await openBlock($('routeData').textContent)).url;
+  const setup=await openBlock($('routeData').textContent);
+  origins=setup.mirrors;
+  sourcePage=setup.url;
   if(!sourcePage.startsWith('https://')||!tokenName.test(new URL(sourcePage).pathname.split('/').pop()))throw Error();
   say('run','连接中…');
   $('mode').disabled=$('route').disabled=$('cold').disabled=$('warm').disabled=true;
