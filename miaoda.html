@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#103f36">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-src https://*.feishuapp.com https://*.feishu.cn; img-src data:">
+<title>影像加载对比 · 三线路测速</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;color:#14352c;background:#f5f7f4;min-height:100vh;display:grid;place-items:center}main{margin:22px;max-width:450px}i{color:#07644f;font-style:normal}h1{margin:.25em 0;font-size:27px}p{color:#49675b}a{display:inline-block;padding:9px 16px;background:#103f36;color:#efffe2;border-radius:10px;text-decoration:none}iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#f5f7f4}[hidden]{display:none!important}
+html,body{height:100%;min-height:0}body.open{display:block;overflow:hidden}
+body.open main{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:none;margin:0;height:34px;padding:0 4%;font-size:12px;color:#34594b;border-bottom:1px solid #dae6e0}
+body.open h1,body.open p{display:none}
+body.open a{background:transparent;padding:5px 0 5px 14px;color:#07644f;font-weight:600}
+body.open iframe{top:34px;height:calc(100% - 34px)}
+@media(max-height:480px){body.open main{height:26px}body.open iframe{top:26px;height:calc(100% - 26px)}}
+</style>
+</head>
+<body>
+<main><i>晚安短信　/　妙搭测速</i><h1>影像加载对比</h1><p id="msg">正在打开三线路测速页…</p><a id="direct" rel="noreferrer" hidden>直接打开妙搭</a><noscript>需要启用 JavaScript 才能运行测速。</noscript></main>
+<script>
+(async()=>{
+const msg=document.getElementById('msg'),direct=document.getElementById('direct');
+try{
+ const m=location.hash.match(/^#([A-Za-z0-9_-]{43})(?:[?&].*)?$/);
+ if(!m)throw Error();
+ const bytes=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+ const b=bytes('xEXvoFfZFhRkgHuU8cpUQoVwwmvnS5ZvJiHVTX+gmIT1O9jR54/flzqGBsqUSSmqU4vKOaRPI1Lo7n6Ji4VFUc1BqTA2FRvtJ6OI+VO+');
+ const key=await crypto.subtle.importKey('raw',bytes(m[1]),'AES-GCM',false,['decrypt']);
+ const url=new URL(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12))));
+ if(url.protocol!=='https:'||!/\.(feishuapp\.com|feishu\.cn)$/.test(url.hostname))throw Error();
+ url.hash=m[1];direct.href=url.href;direct.hidden=false;
+ const screen=document.createElement('iframe');
+ screen.title='影像加载对比';
+ screen.referrerPolicy='no-referrer';
+ screen.allow='autoplay; fullscreen; picture-in-picture; clipboard-write';
+ screen.allowFullscreen=true;
+ screen.src=url.href;
+ document.querySelector('main i').textContent='GitHub Pages';
+ direct.textContent='妙搭直连 ↗';
+ direct.target='_blank';
+ document.body.classList.add('open');
+ document.body.appendChild(screen);
+}catch(e){msg.textContent='请使用完整链接，保留 # 和后面的全部字符，或重新扫描二维码。'}
+})();
+</script>
+</body>
+</html>
